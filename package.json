@@ -1,0 +1,40 @@
+{
+  "name": "game-template",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@react-three/csg": "^4.0.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "latest",
+    "@react-three/rapier": "^2.2.0",
+    "@react-three/timeline": "^0.3.9",
+    "@react-three/uikit": "^1.0.62",
+    "@react-three/uikit-default": "^1.0.62",
+    "@react-three/viverse": "^0.2.20",
+    "@types/node": "^25.3.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.183.1",
+    "@vitejs/plugin-react": "^5.1.4",
+    "bvhecctrl": "^0.0.18",
+    "directed": "^0.1.6",
+    "ecctrl": "^1.0.97",
+    "koota": "^0.6.5",
+    "leva": "^0.10.1",
+    "maath": "^0.10.8",
+    "postprocessing": "^6.38.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.183.1",
+    "three-bvh-csg": "^0.0.18",
+    "three-stdlib": "^2.36.1",
+    "tone": "^15.1.22",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}
