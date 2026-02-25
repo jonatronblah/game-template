@@ -4,7 +4,7 @@ import { useWorld, WorldProvider } from "koota/react";
 import { createContext, use, useMemo, type ReactNode, useEffect, useRef } from "react";
 import * as Tone from "tone";
 import { audioSystem } from "../ecs/audio/system";
-import { AudioListener, PhysicsPosition, SoundEvent } from "../ecs/audio";
+import { AudioListener, PhysicsPosition } from "../ecs/audio";
 
 export function AudioRootProvider({ children }: { children: ReactNode }) {
     const world = useMemo(() => createWorld(), []);
