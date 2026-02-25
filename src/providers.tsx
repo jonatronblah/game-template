@@ -2,10 +2,12 @@ import { useFrame } from "@react-three/fiber";
 import { createWorld } from "koota";
 import { useWorld, WorldProvider } from "koota/react";
 import { createContext, use, useMemo, type ReactNode } from "react";
-import { cameraFollowFocused } from "../src/entities/camera/systems";
-import { velocityTowardsTarget } from "../src/entities/controller/systems";
-import { useCursorPositionFromLand } from "../src/entities/land/systems";
-import { meshFromPosition, positionFromVelocity } from "../src/shared/systems";
+import { cameraControlsSystem, cameraFollowFocused } from "../src/ecs/entities/camera/systems";
+import { velocityTowardsTarget } from "../src/ecs/entities/controller/systems";
+import { useCursorPositionFromLand } from "../src/ecs/entities/land/systems";
+import { meshFromPosition, positionFromVelocity } from "../src/ecs/shared/systems";
+import { physicsSyncSystem } from "../src/ecs/physics/system";
+import { audioSystem } from "../src/ecs/audio";
 
 export function RootProviders({ children }: { children: ReactNode }) {
   const world = useMemo(() => createWorld(), []);
@@ -16,15 +18,21 @@ export function RootProviders({ children }: { children: ReactNode }) {
 const NestedCheck = createContext(false);
 
 export function KootaSystems({
+  audioEnabled = true,
+  cameraControlsSystemEnabled = true,
   cameraFollowFocusedSystem = true,
   children,
   cursorPositionFromLandSystem = true,
+  physicsSyncEnabled = true,
   positionFromVelocitySystem = true,
   velocityTowardsTargetSystem = true,
 }: {
+  audioEnabled?: boolean;
+  cameraControlsSystemEnabled?: boolean;
   cameraFollowFocusedSystem?: boolean;
   children: ReactNode;
   cursorPositionFromLandSystem?: boolean;
+  physicsSyncEnabled?: boolean;
   positionFromVelocitySystem?: boolean;
   velocityTowardsTargetSystem?: boolean;
 }) {
@@ -52,6 +60,18 @@ export function KootaSystems({
     }
 
     meshFromPosition(world, delta);
+
+    if (physicsSyncEnabled) {
+      physicsSyncSystem(world, delta);
+    }
+
+    if (audioEnabled) {
+      audioSystem(world, delta);
+    }
+
+    if (cameraControlsSystemEnabled) {
+      cameraControlsSystem(world, delta);
+    }
 
     if (cameraFollowFocusedSystem) {
       cameraFollowFocused(world, delta);

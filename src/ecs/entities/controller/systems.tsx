@@ -1,6 +1,6 @@
 import { distance, multiply, normalize, subtract } from "../../shared/math";
 import { Position, Target, Velocity } from "../../shared/traits";
-import { type ECSSystem } from "../../types";
+import { type ECSSystem } from "../../../types";
 import { Controllable, Speed } from "./traits";
 
 /**

@@ -1,0 +1,21 @@
+# azure.yaml
+name: trellis-3d-api
+description: Azure Function for Microsoft Trellis 3D Model Generator
+
+services:
+  trellis-api:
+    project: .
+    language: python
+    host: function
+    hooks:
+      prepackage:
+        windows:
+          shell: pwsh
+          command: |
+            python -m pip install --upgrade pip
+            pip install -r requirements.txt
+        posix:
+          shell: sh
+          command: |
+            python -m pip install --upgrade pip
+            pip install -r requirements.txt

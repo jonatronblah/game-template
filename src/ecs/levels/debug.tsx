@@ -1,4 +1,5 @@
 import { Camera } from "../entities/camera";
+import { CameraControls } from "../entities/camera/controls";
 import { Controller } from "../entities/controller";
 import { Cursor } from "../entities/cursor";
 import { Land } from "../entities/land";
@@ -7,6 +8,7 @@ export function DebugLevel() {
   return (
     <>
       <Camera position={[0, 3, 0]} rotation={[-0.87, -0.56, -0.57]} />
+      <CameraControls />
       <Controller speed={5}>
         <mesh castShadow position={[0, 0.4, 0]} receiveShadow>
           <boxGeometry args={[0.3, 0.8, 0.3]} />

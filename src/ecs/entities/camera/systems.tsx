@@ -1,7 +1,7 @@
 import { damp } from "../../shared/math";
 import { Focused, Position } from "../../shared/traits";
-import { type ECSSystem, type Vector3 } from "../../types";
-import { Camera } from "./traits";
+import { type ECSSystem, type Vector3 } from "../../../types";
+import { Camera, CameraControls } from "./traits";
 
 /**
  * Updates the camera entities position trait based on the focused entity
@@ -32,5 +32,20 @@ export const cameraFollowFocused: ECSSystem = (world, delta) => {
     camera.set(Position, target);
   } else {
     camera.set(Position, damp(cameraPosition, target, lambda, delta));
+  }
+};
+
+/**
+ * System to manage CameraControls state based on ECS state.
+ * For example, disable controls when a UI menu is open.
+ */
+export const cameraControlsSystem: ECSSystem = (world, delta) => {
+  const controlsEntity = world.queryFirst(CameraControls);
+  const focused = world.queryFirst(Focused);
+
+  // Example: disable controls when nothing is focused
+  if (controlsEntity && !focused) {
+    // You can add logic here to disable controls programmatically
+    // if your CameraControls component exposes methods via ref
   }
 };

@@ -1,7 +1,7 @@
 import { useThree } from "@react-three/fiber";
 import { useCallback } from "react";
 import { Mesh, Position } from "../../shared/traits";
-import { type ECSSystemHook } from "../../types";
+import { type ECSSystemHook } from "../../../types";
 import { Cursor } from "../cursor/traits";
 import { Land } from "./traits";
 

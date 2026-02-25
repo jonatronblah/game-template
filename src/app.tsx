@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber";
-import { DebugLevel } from "./levels/debug";
+import { DebugLevel } from "./ecs/levels/debug";
 import { KootaSystems } from "./providers";
 
 export function App() {

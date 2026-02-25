@@ -1,5 +1,5 @@
 import { MathUtils } from "three";
-import { type Vector3 } from "../types";
+import { type Vector3 } from "../../types";
 
 /** Multiplies all values of a vector by an amount. */
 export function multiply(v: Vector3, scalar: number | undefined = 1): Vector3 {
